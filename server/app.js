@@ -4,6 +4,7 @@ const routes = require('./routes')
 const app = express()
 
 const cors = require('cors')
+const errorHandler = require('./middlewares/errorHandler')
 
 app.use(express.urlencoded({extended: true}))
 app.use(express.json())
@@ -13,5 +14,8 @@ app.use(cors())
 
 // Routes
 app.use('/', routes)
+
+// Error Handler
+app.use(errorHandler)
 
 module.exports = app
