@@ -23,20 +23,39 @@ module.exports = (sequelize, DataTypes) => {
     bookTitle: {
       allowNull: false,
       type: DataTypes.INTEGER,
+      validate: {
+        notNull: {msg: "Book title is required"},
+        notEmpty: {msg: "Book title cannot be empty"},
+      },
     },
     bookAuthor: {
-      allowNull: false,
       type: DataTypes.STRING,
     },
     bookDesc: {
       type: DataTypes.STRING,
     },
-    olid: {
+    workId: {
       allowNull: false,
       type: DataTypes.STRING,
+      validate: {
+        notNull: {msg: "Work ID is required"},
+        notEmpty: {msg: "Work ID cannot be empty"},
+      },
     },
-    isReading: {
+    bookId: {
       allowNull: false,
+      type: DataTypes.STRING,
+      validate: {
+        notNull: {msg: "Book ID is required"},
+        notEmpty: {msg: "Book ID cannot be empty"},
+      },
+    },
+    coverId: DataTypes.INTEGER,
+    iaId: DataTypes.STRING,
+    isbn: DataTypes.STRING,
+    availableInIA: DataTypes.BOOLEAN,
+    isReading: {
+      defaultValue: true,
       type: DataTypes.BOOLEAN,
     },
     notes: {

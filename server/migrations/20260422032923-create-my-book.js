@@ -21,15 +21,30 @@ module.exports = {
         type: Sequelize.STRING
       },
       bookAuthor: {
-        allowNull: false,
         type: Sequelize.STRING
       },
       bookDesc: {
         type: Sequelize.STRING
       },
-      olid: {
+      workId: { // Open Library ID for works, e.g. OL12345W
         allowNull: false,
         type: Sequelize.STRING
+      },
+      bookId: { // Open Library ID for books, e.g OL8065495M
+        allowNull: false,
+        type: Sequelize.STRING
+      },
+      coverId: { // Open Library cover ID, e.g. 1234567
+        type: Sequelize.INTEGER
+      },
+      iaId: { // Internet Archive ID
+        type: Sequelize.STRING
+      },
+      isbn: { // Optional: store ISBN for book searching to Anna's Archive
+        type: Sequelize.INTEGER
+      },
+      availableInIA: { // Whether the book is available in Internet Archive
+        type: Sequelize.BOOLEAN
       },
       isReading: {
         default: true,
