@@ -6,11 +6,11 @@ const app = express()
 const cors = require('cors')
 const errorHandler = require('./middlewares/errorHandler')
 
-app.use(express.urlencoded({extended: true}))
-app.use(express.json())
-
 // Enable hitting to other external APIs
 app.use(cors())
+
+app.use(express.urlencoded({extended: true}))
+app.use(express.json())
 
 // Routes
 app.use('/', routes)

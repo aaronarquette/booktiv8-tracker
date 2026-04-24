@@ -1,6 +1,7 @@
 const { comparePassword } = require("../helpers/bcrypt");
 const { OAuth2Client } = require('google-auth-library');
 const { generateToken } = require("../helpers/jwt");
+const { User } = require('../models')
 
 class UserController {
 
@@ -19,6 +20,7 @@ class UserController {
 
   static async login(req, res, next) {
     try {
+      console.log(req.body)
       const { email, password } = req.body;
       const user = await User.findOne({ where: { email } });
 
@@ -44,17 +46,20 @@ class UserController {
 
       if (!access_token_google) throw {name: 'Unauthorized', message: 'Invalid token'}
 
-      const ticket = client.verifyIdToken({
+      const ticket = await client.verifyIdToken({
         idToken: access_token_google,
         audience: process.env.GOOGLE_CLIENT_ID
       })
 
-      if (!payload.email_verified) throw {name: 'Unauthorized', message: 'Invalid token'}
+      console.log(ticket)
+
+      if (!ticket.payload.email_verified) throw {name: 'Unauthorized', message: 'Invalid token'}
 
       const [user, created] = await User.findOrCreate({
-        where: {email: payload.email}, 
+        where: {email: ticket.payload.email}, 
         defaults: {
           //TODO: provide a way to allow the same account to log in using google and email-password
+          username: ticket.payload.name || ticket.payload.email.split('@')[0],
           password: Date.now().toString() + Math.random().toString(),
           isOAuth: true
         }
@@ -69,7 +74,7 @@ class UserController {
       const payload = { id: user.id, username: user.username, email: user.email };
       const access_token = await generateToken(payload);
       res.status(200).json({ access_token, status: (created ? 'new' : 'existing') });
-    } catch (error) {
+    } catch (e) {
       next(e);
     }
   }

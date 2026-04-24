@@ -22,7 +22,7 @@ module.exports = (sequelize, DataTypes) => {
     ChatId: DataTypes.INTEGER,
     bookTitle: {
       allowNull: false,
-      type: DataTypes.INTEGER,
+      type: DataTypes.STRING,
       validate: {
         notNull: {msg: "Book title is required"},
         notEmpty: {msg: "Book title cannot be empty"},

@@ -41,7 +41,7 @@ module.exports = {
         type: Sequelize.STRING
       },
       isbn: { // Optional: store ISBN for book searching to Anna's Archive
-        type: Sequelize.INTEGER
+        type: Sequelize.STRING
       },
       availableInIA: { // Whether the book is available in Internet Archive
         type: Sequelize.BOOLEAN
