@@ -24,7 +24,7 @@ module.exports = {
         type: Sequelize.STRING
       },
       bookDesc: {
-        type: Sequelize.STRING
+        type: Sequelize.TEXT
       },
       workId: { // Open Library ID for works, e.g. OL12345W
         allowNull: false,
@@ -51,7 +51,7 @@ module.exports = {
         type: Sequelize.BOOLEAN
       },
       notes: {
-        type: Sequelize.STRING
+        type: Sequelize.TEXT
       },
       createdAt: {
         allowNull: false,
