@@ -1,7 +1,14 @@
-import { Outlet } from "react-router-dom";
+import { Outlet, Navigate } from "react-router";
 import AppNavbar from "../components/AppNavbar";
+import { useSelector } from "react-redux";
 
 function AppLayout() {
+
+  const token = useSelector((state) => state.auth.token);
+
+  if (!token) {
+    return <Navigate to="/login" replace />;
+  }
   return (
     <div className="library-bg min-h-screen">
       <AppNavbar />

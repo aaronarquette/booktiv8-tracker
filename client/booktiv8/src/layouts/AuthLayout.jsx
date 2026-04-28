@@ -1,6 +1,12 @@
-import { Outlet, Link } from "react-router-dom";
+import { Outlet, Link, Navigate } from "react-router";
+import { useSelector } from "react-redux";
 
 function AuthLayout() {
+  const token = useSelector((state) => state.auth.token);
+
+  if (token) {
+    return <Navigate to="/mybooks" replace />;
+  }
   return (
     <div className="library-bg min-h-screen px-4 py-8 md:px-8 md:py-12">
       <div className="mx-auto grid max-w-6xl items-stretch gap-6 lg:grid-cols-[1.1fr_1fr]">

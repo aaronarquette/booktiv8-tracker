@@ -1,8 +1,6 @@
 
-import { Navigate, Route, Routes } from "react-router-dom";
+import { Navigate, Route, Routes } from "react-router";
 import { useSelector } from "react-redux";
-import ProtectedRoute from "./components/ProtectedRoute";
-import PublicOnlyRoute from "./components/PublicOnlyRoute";
 import AppLayout from "./layouts/AppLayout";
 import AuthLayout from "./layouts/AuthLayout";
 import BookDetailPage from "./pages/BookDetailPage";
@@ -22,22 +20,15 @@ function App() {
   return (
     <Routes>
       <Route path="/" element={<HomeRedirect />} />
-
-      <Route element={<PublicOnlyRoute />}>
-        <Route element={<AuthLayout />}>
-          <Route path="/login" element={<LoginPage />} />
-          <Route path="/register" element={<RegisterPage />} />
-        </Route>
+      <Route element={<AuthLayout />}>
+        <Route path="/login" element={<LoginPage />} />
+        <Route path="/register" element={<RegisterPage />} />
       </Route>
-
-      <Route element={<ProtectedRoute />}>
-        <Route element={<AppLayout />}>
-          <Route path="/mybooks" element={<MyBooksPage />} />
-          <Route path="/mybooks/:id" element={<BookDetailPage />} />
-          <Route path="/search" element={<SearchPage />} />
-        </Route>
+      <Route element={<AppLayout />}>
+        <Route path="/mybooks" element={<MyBooksPage />} />
+        <Route path="/mybooks/:id" element={<BookDetailPage />} />
+        <Route path="/search" element={<SearchPage />} />
       </Route>
-
       <Route path="*" element={<NotFoundPage />} />
     </Routes>
   );
