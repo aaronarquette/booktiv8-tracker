@@ -8,8 +8,8 @@ function AuthLayout() {
     return <Navigate to="/mybooks" replace />;
   }
   return (
-    <div className="library-bg min-h-screen px-4 py-8 md:px-8 md:py-12">
-      <div className="mx-auto grid max-w-6xl items-stretch gap-6 lg:grid-cols-[1.1fr_1fr]">
+    <div className="library-bg min-h-screen px-4 py-8 md:px-8 md:py-12 flex items-center justify-center">
+      <div className="mx-auto w-full grid max-w-6xl items-stretch gap-6 lg:grid-cols-[1.1fr_1fr]">
         <section className="hidden rounded-box border border-base-300/50 bg-base-100/70 p-10 shadow-sm backdrop-blur lg:flex lg:flex-col">
           <p className="title-font text-4xl text-primary">Booktiv8</p>
           <h1 className="mt-4 text-3xl font-extrabold leading-tight">
